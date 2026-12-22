@@ -16,8 +16,8 @@ export const brokerConfig = {
   brokerTitle: "Principal Broker/Owner",
   brokerPhone: "972-643-8075",
   brokerPhoneDisplay: "972.643.8075",
-  brokerEmail: "toby@dallasbizbuysell.com",
-  brokerEmail2: "toby@bizbrokersuccess.com", // optional second email
+  brokerEmail: "info@dallasbizbuysell.com",
+  brokerEmail2: "", // Keep personal email addresses off the public website
 
   // Location
   location: "Dallas Fort Worth and Surrounding Areas, with Brokers Nationwide",
