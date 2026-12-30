@@ -16,8 +16,8 @@ export const brokerConfig = {
   brokerTitle: "Principal Broker/Owner",
   brokerPhone: "972-643-8075",
   brokerPhoneDisplay: "972.643.8075",
-  brokerEmail: "info@dallasbizbuysell.com",
-  brokerEmail2: "", // Keep personal email addresses off the public website
+  brokerEmail: "toby@proplusbusinessalliance.com",
+  generalEmail: "info@proplusbusinessalliance.com",
 
   // Location
   location: "Dallas Fort Worth and Surrounding Areas, with Brokers Nationwide",
@@ -74,7 +74,7 @@ export const brokers = [
     shortTitle: "Dallas Broker",
     phone: "214-707-0273",
     displayPhone: "214.707.0273",
-    email: "lori@dallasbizbuysell.com",
+    email: "lori@proplusbusinessalliance.com",
     photo: "/assets/lori-lovelace.webp",
     summary: "Local representation and support for Dallas-area business owners and buyers.",
     bio: "Lori Lovelace is the Dallas Area Broker for the ProPlus team. Passionate about helping owners navigate a successful sale, she brings local market knowledge, thoughtful guidance, and a client-first approach to every engagement. Lori serves business owners and buyers with personal attention, local representation, and support throughout the brokerage process.",

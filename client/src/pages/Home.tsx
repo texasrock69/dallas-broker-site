@@ -501,10 +501,15 @@ export default function Home() {
                   <p className="mt-3 mb-2 border-t border-gray-200 pt-4 text-sm leading-relaxed text-gray-600">
                     {broker.bio}
                   </p>
-                  {broker.linkedIn && (
+                  {broker.linkedIn ? (
                     <a href={broker.linkedIn} target="_blank" rel="noopener noreferrer"
                        className="mt-auto pt-2 text-[13px] font-bold text-[#007d8d] hover:underline">
                       Connect on LinkedIn <span aria-hidden="true">→</span>
+                    </a>
+                  ) : (
+                    <a href={`mailto:${broker.email}`}
+                       className="mt-auto max-w-full pt-2 text-[13px] font-bold text-[#007d8d] hover:underline wrap-anywhere">
+                      {broker.email}
                     </a>
                   )}
                 </div>

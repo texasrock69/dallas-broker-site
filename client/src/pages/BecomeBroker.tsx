@@ -46,7 +46,7 @@ export default function BecomeBroker() {
           </div>
           <div className="text-gray-500 text-sm mb-2">{brokerConfig.brokerTitle}</div>
           <div className="text-gray-500 text-sm">{brokerConfig.brokerPhoneDisplay}</div>
-          <a href={`mailto:${brokerConfig.brokerEmail}`} className="text-[#00b4c8] hover:underline text-sm">
+          <a href={`mailto:${brokerConfig.brokerEmail}`} className="text-[#00b4c8] hover:underline text-sm wrap-anywhere">
             {brokerConfig.brokerEmail}
           </a>
         </div>

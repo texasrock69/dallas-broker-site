@@ -82,11 +82,11 @@ export default function About() {
           <aside className="flex flex-col gap-4">
             <h3 className="text-gray-900 font-extrabold text-xl">Your ProPlus Contacts</h3>
             {brokers.map(broker => (
-              <article key={broker.name} className="flex items-start gap-3 sm:gap-4 rounded-md bg-gray-50 border border-gray-200 p-3 sm:p-4">
+              <article key={broker.name} className="flex items-start gap-2 min-[360px]:gap-3 sm:gap-4 rounded-md bg-gray-50 border border-gray-200 p-3 sm:p-4">
                 <img
                   src={broker.photo}
                   alt={broker.name}
-                  className="size-16 sm:size-20 rounded-full object-cover object-[center_20%] border-2 border-[#00b4c8] shrink-0"
+                  className="size-12 min-[360px]:size-16 sm:size-20 rounded-full object-cover object-[center_20%] border-2 border-[#00b4c8] shrink-0"
                 />
                 <div className="min-w-0">
                   <h4 className="font-extrabold text-gray-900 text-[17px]">{broker.name}</h4>
@@ -95,7 +95,7 @@ export default function About() {
                   <a href={`tel:${broker.phone}`} className="block text-[13px] text-[#007d8d] hover:underline">
                     {broker.displayPhone}
                   </a>
-                  <a href={`mailto:${broker.email}`} className="block text-[13px] text-[#007d8d] hover:underline wrap-anywhere">
+                  <a href={`mailto:${broker.email}`} className="block text-[13px] max-[360px]:text-xs md:max-[830px]:text-xs text-[#007d8d] hover:underline wrap-anywhere">
                     {broker.email}
                   </a>
                 </div>

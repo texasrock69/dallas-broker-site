@@ -178,7 +178,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Footer */}
       <footer className="site-header pt-12 pb-6">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid md:grid-cols-[1.4fr_1fr_1fr_max-content] lg:grid-cols-4 gap-8 md:max-lg:gap-4 mb-8">
             {/* Brand */}
             <div className="md:col-span-1">
               <div
@@ -222,7 +222,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <div className="text-white font-semibold">{brokerConfig.brokerName}</div>
                 <div className="text-gray-300">{brokerConfig.brokerTitle}</div>
                 <a href={`tel:${brokerConfig.brokerPhone}`} className="block text-[#00b4c8] hover:underline font-semibold">{brokerConfig.brokerPhoneDisplay}</a>
-                <a href={`mailto:${brokerConfig.brokerEmail}`} className="block text-gray-300 hover:text-[#00b4c8] transition-colors break-all">{brokerConfig.brokerEmail}</a>
+                <a href={`mailto:${brokerConfig.generalEmail}`} className="block text-gray-300 hover:text-[#00b4c8] transition-colors wrap-anywhere">{brokerConfig.generalEmail}</a>
               </div>
             </div>
           </div>
