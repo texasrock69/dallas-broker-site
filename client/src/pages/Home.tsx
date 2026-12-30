@@ -1,4 +1,4 @@
-import { brokerConfig } from "@/brokerConfig";
+import { brokerConfig, brokers, teamIntro } from "@/brokerConfig";
 import Layout from "@/components/Layout";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -6,7 +6,7 @@ import { Link } from "wouter";
 export const testimonials = [
   {
     quote:
-      "The service we received from Toby @ ProPlus Business Alliance definitely exceeded any expectations. I would highly recommend Toby & ProPlus to any business owner who is entertaining their options or just curious about the value of their business. Our business sold in five months and for pretty close to the estimated value from our initial visit.",
+      brokerConfig.testimonial.quote,
     author: "Joey G.",
     role: "Former Business Owner",
     label: "Another Testimonial",
@@ -16,7 +16,7 @@ export const testimonials = [
   },
   {
     quote:
-      "I was looking to retire after thirty years, and gave myself a timeline that if my business didn't sell I was simply going to shut down. Toby and ProPlus Business Alliance was able to market and sell my business in less than three months! I couldn't be more satisfied with the professionalism that was displayed. Selling a business can be very emotional and Toby handled the transaction with white glove service from start to finish.",
+      "I was looking to retire after thirty years, and gave myself a timeline that if my business didn't sell I was simply going to shut down. The ProPlus team was able to market and sell my business in less than three months! I couldn't be more satisfied with the professionalism that was displayed. Selling a business can be very emotional and ProPlus Business Alliance handled the transaction with white glove service from start to finish.",
     author: "Ann G.",
     role: "Former Business Owner",
     label: "Former Business Owner",
@@ -26,7 +26,7 @@ export const testimonials = [
   },
   {
     quote:
-      "Working with ProPlus Business Alliance made our business buying experience very enjoyable! Toby was able to consult with us on the process every step of the way. We were looking for a small business we could grow and build a legacy business for our family — we found just that and are now enjoying being small business owners.",
+      "Working with ProPlus Business Alliance made our business buying experience very enjoyable! The ProPlus team was able to consult with us on the process every step of the way. We were looking for a small business we could grow and build a legacy business for our family — we found just that and are now enjoying being small business owners.",
     author: "Richard and Darby P.",
     role: "Business Owners",
     label: "What People Say",
@@ -230,15 +230,9 @@ export default function Home() {
         className="parallax-hero"
         style={{ backgroundImage: `url(${brokerConfig.heroImage})` }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(3,14,28,0.62) 0%, rgba(3,14,28,0.35) 55%, rgba(3,14,28,0) 100%), linear-gradient(to top, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 60%)",
-          }}
-        />
+        <div className="hero-fade absolute inset-0" aria-hidden="true" />
         <div className="hero-inner">
-          <div className="max-w-2xl">
+          <div className="max-w-4xl">
             <p
               className="uppercase tracking-[0.25em] font-bold mb-3"
               style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.85rem", color: "#4dd9ec", textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}
@@ -249,7 +243,7 @@ export default function Home() {
               className="text-white font-extrabold leading-none mb-4"
               style={{
                 fontFamily: "Raleway, sans-serif",
-                fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
+                fontSize: "clamp(2.5rem, 5.9vw, 4.5rem)",
                 letterSpacing: "-0.02em",
                 textShadow: "0 2px 12px rgba(0,0,0,0.75), 0 1px 4px rgba(0,0,0,0.9)",
               }}
@@ -258,23 +252,17 @@ export default function Home() {
               <br />
               <span style={{ color: "#00b4c8" }}>Is Our Business.</span>
             </h1>
-            <p className="text-white text-xl mb-8 max-w-xl leading-relaxed font-medium" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}>
+            <p className="hero-motto">{brokerConfig.tagline}</p>
+            <p className="hero-description text-white md:text-xl mb-6 max-w-[610px] md:leading-relaxed font-semibold" style={{ textShadow: "0 1px 3px #000b, 0 1px 8px rgba(0,0,0,0.6)" }}>
               Experience matters. {brokerConfig.companyName} delivers confidential, results-driven
               representation for business owners ready to sell — and buyers ready to invest.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/sell">
-                <button className="btn-teal-solid px-8 py-3 text-sm">
-                  Get Your Free Valuation
-                </button>
+            <div className="hero-actions flex flex-wrap gap-3">
+              <Link href="/sell" className="btn-teal-solid px-8 py-3 text-sm">
+                Get Your Free Valuation
               </Link>
-              <Link href="/online-nda">
-                <button
-                  className="px-8 py-3 text-sm font-semibold border-2 border-white/60 text-white hover:border-white hover:bg-white/10 transition-all"
-                  style={{ fontFamily: "Raleway, sans-serif", borderRadius: "2px" }}
-                >
-                  I'm a Buyer — Start Here
-                </button>
+              <Link href="/listings" className="btn-teal buyer-action px-8 py-3 text-sm">
+                I'm a Buyer — Start Here
               </Link>
             </div>
           </div>
@@ -460,53 +448,11 @@ export default function Home() {
                 the emotional weight of selling, and working proactively to find the right buyer
                 at the right price.
               </p>
-              <p className="text-gray-500 leading-relaxed mb-8">
+              <p className="text-gray-500 leading-relaxed">
                 Affiliated with Business Broker Development Group, LLC, {brokerConfig.companyName}{" "}
                 brings a proven, systematic process to every engagement — with confidentiality as
                 the non-negotiable foundation.
               </p>
-
-              {/* Broker card */}
-              <div className="flex flex-col items-start gap-4 p-4 border border-gray-200 rounded bg-gray-50">
-                <div className="flex items-center gap-4 w-full">
-                  {brokerConfig.brokerPhoto && (
-                    <img
-                      src={brokerConfig.brokerPhoto}
-                      alt={brokerConfig.brokerName}
-                      className="w-16 h-16 rounded-full object-cover border-2 border-[#00b4c8] flex-shrink-0"
-                    />
-                  )}
-                  <div className="flex-1">
-                    <div
-                      className="font-bold text-gray-800"
-                      style={{ fontFamily: "Raleway, sans-serif" }}
-                    >
-                      {brokerConfig.brokerName}
-                    </div>
-                    <div className="text-gray-500 text-xs mb-2">{brokerConfig.brokerTitle}</div>
-                    <a
-                      href={`tel:${brokerConfig.brokerPhone}`}
-                      className="text-[#00b4c8] text-sm font-semibold hover:underline inline-block"
-                    >
-                      {brokerConfig.brokerPhoneDisplay}
-                    </a>
-                  </div>
-                </div>
-                <div className="w-full pt-2 border-t border-gray-200">
-                  <p className="text-gray-700 text-sm leading-relaxed mb-3">
-                    With 30+ years of combined industry experience, I specialize in confidential business valuations, strategic marketing, and connecting serious buyers with the right opportunities. My performance-based approach means your success is my success.
-                  </p>
-                  <a
-                    href="https://www.linkedin.com/in/toby-barker-012198"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[#00b4c8] text-sm font-semibold hover:underline"
-                  >
-                    <span>Connect on LinkedIn</span>
-                    <span>→</span>
-                  </a>
-                </div>
-              </div>
             </div>
 
             {/* Right: Why us grid */}
@@ -527,6 +473,43 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="team-heading" className="border-t border-gray-200 bg-slate-50 py-14 lg:py-18">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <p className="team-accent text-xs font-extrabold tracking-[.22em] text-slate-900">OUR TEAM</p>
+          <h2 id="team-heading" className="mt-1.5 mb-2 text-3xl lg:text-[38px] font-extrabold text-slate-950">
+            Meet the ProPlus Team
+          </h2>
+          <p className="mb-8 max-w-[1060px] text-[15px] leading-relaxed text-gray-600">{teamIntro}</p>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {brokers.map(broker => (
+              <article key={broker.name} className="team-card rounded-xl border border-slate-300 bg-white">
+                <img src={broker.photo} loading="lazy" alt={broker.name} className="team-photo rounded-lg" />
+                <div className="flex flex-col items-start pt-1">
+                  <h3 className="team-accent text-[clamp(1.3rem,2vw,1.8125rem)] font-extrabold text-slate-900">
+                    {broker.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-extrabold tracking-wider text-[#007d8d] uppercase">
+                    {broker.title}
+                  </p>
+                  <a href={`tel:${broker.phone}`} className="mt-2 text-[13px] font-bold text-[#007d8d] hover:underline">
+                    {broker.displayPhone}
+                  </a>
+                  <p className="mt-3 mb-2 border-t border-gray-200 pt-4 text-sm leading-relaxed text-gray-600">
+                    {broker.bio}
+                  </p>
+                  {broker.linkedIn && (
+                    <a href={broker.linkedIn} target="_blank" rel="noopener noreferrer"
+                       className="mt-auto pt-2 text-[13px] font-bold text-[#007d8d] hover:underline">
+                      Connect on LinkedIn <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

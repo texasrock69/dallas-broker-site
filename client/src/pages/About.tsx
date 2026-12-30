@@ -1,4 +1,4 @@
-import { brokerConfig } from "@/brokerConfig";
+import { brokerConfig, brokers } from "@/brokerConfig";
 import Layout from "@/components/Layout";
 import { Link } from "wouter";
 
@@ -79,51 +79,28 @@ export default function About() {
             </Link>
           </div>
 
-          {/* Broker card */}
-          <div className="flex flex-col gap-6">
-            <div className="bg-gray-50 border border-gray-200 rounded p-6">
-              <div className="flex items-start gap-4 mb-4">
-                {brokerConfig.brokerPhoto && (
-                  <img
-                    src={brokerConfig.brokerPhoto}
-                    alt={brokerConfig.brokerName}
-                    className="w-16 h-16 rounded-full object-cover border-2 border-[#00b4c8] flex-shrink-0"
-                  />
-                )}
-                <div>
-                  <div
-                    className="font-bold text-gray-900 text-lg"
-                    style={{ fontFamily: "Raleway, sans-serif" }}
-                  >
-                    {brokerConfig.brokerName}
-                  </div>
-                  <div className="text-[#00b4c8] text-sm font-semibold">{brokerConfig.brokerTitle}</div>
-                  <div className="text-gray-500 text-xs mt-1">{brokerConfig.companyName}</div>
-                </div>
-              </div>
-              <div className="border-t border-gray-200 pt-4 space-y-2">
-                <a
-                  href={`tel:${brokerConfig.brokerPhone}`}
-                  className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#00b4c8] transition-colors"
-                >
-                  <span>📞</span> {brokerConfig.brokerPhoneDisplay}
-                </a>
-                <a
-                  href={`mailto:${brokerConfig.brokerEmail}`}
-                  className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#00b4c8] transition-colors"
-                >
-                  <span>✉️</span> {brokerConfig.brokerEmail}
-                </a>
-                {brokerConfig.brokerEmail2 && (
-                  <a
-                    href={`mailto:${brokerConfig.brokerEmail2}`}
-                    className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#00b4c8] transition-colors"
-                  >
-                    <span>✉️</span> {brokerConfig.brokerEmail2}
+          <aside className="flex flex-col gap-4">
+            <h3 className="text-gray-900 font-extrabold text-xl">Your ProPlus Contacts</h3>
+            {brokers.map(broker => (
+              <article key={broker.name} className="flex items-start gap-3 sm:gap-4 rounded-md bg-gray-50 border border-gray-200 p-3 sm:p-4">
+                <img
+                  src={broker.photo}
+                  alt={broker.name}
+                  className="size-16 sm:size-20 rounded-full object-cover object-[center_20%] border-2 border-[#00b4c8] shrink-0"
+                />
+                <div className="min-w-0">
+                  <h4 className="font-extrabold text-gray-900 text-[17px]">{broker.name}</h4>
+                  <p className="text-[#007d8d] text-xs font-bold">{broker.title}</p>
+                  <p className="my-2 text-gray-500 text-xs leading-relaxed">{broker.summary}</p>
+                  <a href={`tel:${broker.phone}`} className="block text-[13px] text-[#007d8d] hover:underline">
+                    {broker.displayPhone}
                   </a>
-                )}
-              </div>
-            </div>
+                  <a href={`mailto:${broker.email}`} className="block text-[13px] text-[#007d8d] hover:underline wrap-anywhere">
+                    {broker.email}
+                  </a>
+                </div>
+              </article>
+            ))}
 
             {/* Testimonial */}
             {brokerConfig.testimonial && (
@@ -136,7 +113,7 @@ export default function About() {
                 </cite>
               </div>
             )}
-          </div>
+          </aside>
         </div>
 
         {/* Values grid */}

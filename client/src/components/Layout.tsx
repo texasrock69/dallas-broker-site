@@ -1,4 +1,4 @@
-import { brokerConfig } from "@/brokerConfig";
+import { brokerConfig, brokers } from "@/brokerConfig";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 
@@ -37,27 +37,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Header */}
       <header className="site-header sticky top-0 z-50 shadow-lg">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between py-3">
-            {/* Logo / Company Name */}
-            <Link href="/" className="flex flex-col no-underline">
-              <span
-                className="text-white font-bold leading-tight"
-                style={{ fontFamily: "Raleway, sans-serif", fontSize: "1.25rem" }}
-              >
-                {brokerConfig.companyName}
+          <div className="brand-row">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 no-underline">
+              <img src="/proplus.svg" width="51" height="51" className="size-10 shrink-0 md:size-[51px]" alt="" />
+              <span>
+                <span className="brand-name block text-white font-extrabold leading-tight">{brokerConfig.companyName}</span>
+                <span className="block text-gray-400 text-xs mt-0.5">{brokerConfig.locationShort}</span>
               </span>
-              <span className="text-gray-400 text-xs mt-0.5">{brokerConfig.locationShort}</span>
             </Link>
 
-            {/* Broker info - desktop */}
-            <div className="hidden md:flex flex-col items-end text-right">
-              <span
-                className="font-semibold"
-                style={{ color: "#00b4c8", fontFamily: "Raleway, sans-serif" }}
-              >
-                {brokerConfig.brokerName}
-              </span>
-              <span className="text-gray-300 text-sm">{brokerConfig.brokerPhone}</span>
+            <div className="broker-contacts" role="group" aria-label="Call a ProPlus broker">
+              {brokers.map(broker => (
+                <a className="broker-line" key={broker.name} href={`tel:${broker.phone}`}>
+                  <span className="text-[#00b4c8]">{broker.name}</span>
+                  <span className="broker-role">
+                    <span className="max-[380px]:hidden">{broker.title}</span>
+                    <span className="min-[380px]:hidden">{broker.shortTitle}</span>
+                  </span>
+                  <span className="broker-number">{broker.displayPhone}</span>
+                </a>
+              ))}
             </div>
 
             {/* Mobile hamburger */}
@@ -65,6 +64,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className="md:hidden text-white p-2"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               <div className="w-6 h-0.5 bg-white mb-1.5 transition-all" />
               <div className="w-6 h-0.5 bg-white mb-1.5 transition-all" />
@@ -127,7 +127,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Nav */}
         {mobileOpen && (
-          <nav className="md:hidden border-t border-gray-700 bg-[#0a0a1a]">
+          <nav className="md:hidden max-h-[calc(100dvh-9rem)] overflow-y-auto border-t border-gray-700 bg-[#0a0a1a]">
             {navLinks.map((link) => (
               <div key={link.label}>
                 {link.external ? (
@@ -168,9 +168,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </div>
             ))}
-            <div className="px-4 py-3 text-sm text-gray-400">
-              {brokerConfig.brokerName} · {brokerConfig.brokerPhone}
-            </div>
           </nav>
         )}
       </header>
@@ -185,15 +182,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Brand */}
             <div className="md:col-span-1">
               <div
-                className="text-white font-bold text-lg mb-1"
+                className="flex items-center gap-2 text-white font-bold text-base mb-3"
                 style={{ fontFamily: "Raleway, sans-serif" }}
               >
+                <img src="/proplus.svg" className="size-[42px] shrink-0" alt="" />
                 {brokerConfig.companyName}
               </div>
               <div className="text-xs text-gray-300 mb-4">{brokerConfig.companySubtitle}</div>
               <p className="text-xs text-gray-300 leading-relaxed">
                 Professional business brokerage services for buyers and sellers in {brokerConfig.locationShort} and beyond.
               </p>
+              <p className="mt-1 text-xs font-bold text-[#e8bd59]">{brokerConfig.tagline}</p>
             </div>
 
             {/* For Sellers */}

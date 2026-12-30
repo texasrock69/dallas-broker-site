@@ -143,13 +143,15 @@
     height: 600px;
     overflow: hidden;
     background-attachment: fixed;
-    background-position: center;
+    /* The fixed background is measured against the viewport. Keep the
+       tower inside the visible 600px strip, even on tall displays. */
+    background-position: 87% calc(168px - max(76px, 6vw));
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: max(1280px, 100%) auto;
+    background-color: #153456;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    filter: brightness(1.12) contrast(1.04) saturate(1.08);
   }
 
   .parallax-hero > .hero-inner {
@@ -167,20 +169,104 @@
   @media (max-width: 768px) {
     .parallax-hero {
       background-attachment: scroll;
-      height: 560px;
-      background-position: 62% center;
+      min-height: 560px;
+      height: auto;
+      background-size: cover;
+      background-position: 95% center;
     }
     .parallax-hero > .hero-inner {
       padding-left: 1rem;
       padding-right: 1rem;
-      padding-bottom: 2rem;
+      padding-block: 2rem;
     }
     .parallax-hero > .hero-inner h1 {
       font-size: clamp(2.25rem, 10vw, 3rem) !important;
     }
-    .parallax-hero > .hero-inner p.text-xl {
+    .parallax-hero > .hero-inner .hero-description {
       font-size: 1rem;
       line-height: 1.5;
+    }
+  }
+
+  .hero-fade {
+    pointer-events: none;
+    background:
+      linear-gradient(to right, rgba(3,14,28,.10), rgba(3,14,28,.04) 55%, transparent),
+      linear-gradient(to top, rgba(0,0,0,.07), transparent 60%);
+  }
+
+  .hero-motto {
+    color: #e8bd59;
+    font: italic 800 clamp(20px, 2.2vw, 26px)/1.25 "Raleway", sans-serif;
+    letter-spacing: .01em;
+    text-shadow: 0 1px 3px #000b, 0 1px 6px #0009;
+    margin-bottom: 18px;
+  }
+
+  .hero-actions a {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: .03em;
+  }
+
+  .hero-actions .buyer-action {
+    color: var(--brand-teal);
+    background: #fff;
+    border-color: #fff;
+  }
+
+  .hero-actions .buyer-action:hover {
+    color: #006b79;
+    background: #f0fdff;
+  }
+
+  @media (max-width: 540px) {
+    .hero-actions a {
+      width: 100%;
+      padding: .625rem;
+      font-size: .8125rem;
+    }
+  }
+
+  .team-accent {
+    font-family: Raleway, sans-serif;
+  }
+
+  .team-accent::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 4px;
+    background: #cda85f;
+    margin-bottom: 13px;
+  }
+
+  .team-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 12px;
+  }
+
+  .team-photo {
+    width: 100%;
+    aspect-ratio: 1.23;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  @media (min-width: 560px) {
+    .team-card {
+      grid-template-columns: min(38%, 210px) minmax(0, 1fr);
+      gap: 20px;
+      padding: 14px;
+    }
+    .team-photo {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 0;
+      max-height: 430px;
+      align-self: start;
     }
   }
 
@@ -236,6 +322,61 @@
   .site-header {
     background-color: var(--brand-navy);
     color: white;
+  }
+
+  .brand-row {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  .brand-name {
+    font: 800 clamp(.9rem, 3.7vw, 1.25rem)/1.2 Raleway, sans-serif;
+  }
+
+  .broker-contacts {
+    display: grid;
+    grid-template-columns: max-content 1fr max-content;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid #293345;
+    padding-top: 6px;
+    column-gap: clamp(6px, 2vw, 18px);
+    font-size: clamp(.75rem, 3.38vw, .875rem);
+  }
+
+  .broker-line {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 6.8em 1fr auto;
+    column-gap: inherit;
+    font-weight: 700;
+    align-items: center;
+    line-height: 1.4;
+    padding-block: 4px;
+    white-space: nowrap;
+  }
+
+  @supports (grid-template-columns: subgrid) {
+    .broker-line { grid-template-columns: subgrid; }
+  }
+
+  .broker-role { font-size: .93em; font-weight: 400; color: #d1d5db; }
+  .broker-number { font-variant-numeric: tabular-nums; text-align: right; }
+  .broker-line:hover .broker-number { text-decoration: underline; }
+
+  @media (min-width: 768px) {
+    .broker-contacts {
+      grid-area: 1 / 2;
+      grid-template-columns: max-content max-content max-content;
+      font-size: clamp(.875rem, 1.65vw, .9375rem);
+      padding-top: 0;
+      border: none;
+    }
+    .broker-line { padding-block: 2px; }
+    .broker-number { padding-left: 16px; border-left: 1px solid #374151; }
   }
 
   /* Form styles */
